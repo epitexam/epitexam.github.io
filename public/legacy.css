@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Feuille de secours pour les très vieux navigateurs (Safari 9 / iOS 9.x).
+
+   Le CSS principal d'Astro/Tailwind v4 utilise @layer, CSS Grid, var(),
+   clamp(), oklch(), :is(), aspect-ratio... que Safari 9 ne comprend pas.
+   Ce fichier est volontairement simple et plat : il garantit un site lisible
+   (texte, navigation, articles) sans chercher à reproduire le design moderne.
+
+   Il est servi tel quel depuis /public (aucune transformation Vite/Tailwind).
+   Le test @supports le désactive sur les navigateurs récents : aucun effet
+   sur le rendu actuel du site.
+   ========================================================================== */
+
+@supports not (display: grid) {
+    html {
+        -webkit-text-size-adjust: 100%;
+        background: #0d0d0f !important;
+    }
+
+    /* Bases de lisibilité en !important : les styles scopés d'Astro
+       (data-astro-cid-*) ont une spécificité supérieure à un <link> simple. */
+    html body {
+        margin: 0;
+        min-width: 0;
+        background: #0d0d0f !important;
+        color: #ededed !important;
+        font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Les styles scopés d'Astro ont une spécificité supérieure à ceux d'un
+       simple <link> ; !important garantit que la feuille de secours gagne
+       sur iOS 9 (les déclarations modernes utilisant var() sont ignorées). */
+    html body main {
+        display: block !important;
+        width: auto !important;
+        max-width: 1120px !important;
+        margin: 0 auto !important;
+        padding: 96px 18px 48px !important;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    a {
+        color: #ffffff !important;
+        text-decoration: underline !important;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        margin: 1.4em 0 0.6em;
+        line-height: 1.25;
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    h4, h5, h6 {
+        font-size: 1.05rem;
+    }
+
+    p, ul, ol, dl, blockquote {
+        margin: 0 0 1rem;
+    }
+
+    ul, ol {
+        padding-left: 1.4rem;
+    }
+
+    li {
+        margin-bottom: 0.35rem;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    pre {
+        overflow: auto;
+        padding: 12px;
+        margin: 0 0 1rem;
+        background: #17171a !important;
+        border: 1px solid #333;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 0.9rem;
+    }
+
+    code {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.9em;
+    }
+
+    pre code {
+        font-size: 1em;
+    }
+
+    blockquote {
+        padding-left: 1rem;
+        border-left: 3px solid #555;
+        color: #c9c9c9 !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 1rem;
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        border: 1px solid #3a3a3f;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background: #1c1c20 !important;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #333;
+        margin: 2rem 0;
+    }
+
+    input, textarea, select {
+        max-width: 100%;
+        padding: 9px 10px;
+        background: #17171a !important;
+        color: #ededed !important;
+        border: 1px solid #444;
+        border-radius: 4px;
+        font: inherit;
+    }
+
+    button, .btn, .submit-btn {
+        font: inherit;
+    }
+
+    .skip-link, .sr-only, .honeypot {
+        position: absolute !important;
+        left: -9999px !important;
+    }
+
+    /* --- En-tête : navigation horizontale simple, pas de JS requis --- */
+    body > header.site-header {
+        display: block !important;
+        position: static !important;
+        background: #0d0d0f !important;
+        border-bottom: 1px solid #333;
+    }
+
+    .header-inner {
+        display: block !important;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 18px;
+    }
+
+    .header-inner:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .brand-link {
+        float: left;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+    }
+
+    .header-right {
+        display: block !important;
+        float: right;
+    }
+
+    .desktop-nav {
+        display: block !important;
+        clear: both;
+        padding-top: 10px;
+    }
+
+    .desktop-nav a {
+        display: inline-block;
+        margin: 0 12px 6px 0;
+        font-size: 0.9rem;
+    }
+
+    .menu-toggle, .mobile-menu, #am-canvas, .reading-progress, .to-top {
+        display: none !important;
+    }
+
+    .theme-toggle, .social-link, .social-icon {
+        display: inline-block !important;
+        margin-left: 10px;
+        vertical-align: middle;
+    }
+
+    /* --- Sections et composants : empilement au lieu de CSS Grid --- */
+    .hero {
+        display: block !important;
+        padding: 24px 0 32px;
+        border-bottom: 1px solid #2a2a2e;
+    }
+
+    .hero-inner {
+        max-width: 800px;
+    }
+
+    .hero-sub, .page-desc, .section-desc, .card-desc, .card-description {
+        font-size: 1rem;
+        color: #c9c9c9 !important;
+    }
+
+    .hero-cta {
+        margin: 1.5rem 0;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 0 8px 8px 0;
+        border: 1px solid #555;
+        border-radius: 6px;
+        text-decoration: none !important;
+    }
+
+    .btn-sm {
+        padding: 7px 12px;
+        font-size: 0.9rem;
+    }
+
+    .section {
+        display: block;
+        padding: 32px 0;
+        border-bottom: 1px solid #2a2a2e;
+    }
+
+    .wrap {
+        max-width: 100%;
+    }
+
+    .eyebrow {
+        margin-bottom: 0.5rem;
+        color: #aaa !important;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .hero-stats, .mission-grid, .blog-grid, .projects-grid,
+    .expertise-grid, .tool-grid, .featured-grid, .meta-grid,
+    .panels, .grid-section, .content-columns, .contact-badges {
+        display: block !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 0 1.5rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .stat, .mission-card, .blog-card, .project-card, .game-card,
+    .tool-card, .expertise-card, .terminal-card, .contact-card {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        margin: 0 0 22px;
+        padding: 0 0 18px;
+        border-bottom: 1px solid #333;
+    }
+
+    .stat dt, .meta-label, .metric-label, .card-category, .card-date {
+        color: #aaa !important;
+        font-size: 0.85rem;
+    }
+
+    .stat-value, .metric-value, .meta-value {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .card-media, .card-image, .project-cover, .game-image, .cover-image {
+        display: block;
+        max-width: 100%;
+        margin: 0 0 12px;
+    }
+
+    .tag-list, .game-tags, .tech-list {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0;
+    }
+
+    .tag-list li, .game-tags li {
+        display: inline-block;
+        margin: 0 4px 4px 0;
+        padding: 2px 8px;
+        border: 1px solid #444;
+        border-radius: 999px;
+        font-size: 0.8rem;
+    }
+
+    .note-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .note-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #333;
+    }
+
+    .note-date, .note-time {
+        color: #aaa !important;
+        font-size: 0.85rem;
+    }
+
+    .note-title {
+        display: block;
+        font-weight: 600;
+    }
+
+    .note-status, .teaser-notice, .page-status {
+        color: #c9c9c9 !important;
+        font-size: 0.85rem;
+    }
+
+    .pagination, .project-pager {
+        margin: 2rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+    }
+
+    .pager-link, .page-link, .link-more, .back-link, .read-more {
+        display: inline-block;
+        margin: 0 12px 8px 0;
+    }
+
+    /* --- Pied de page --- */
+    .footer {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 18px;
+        border-top: 1px solid #333;
+        text-align: center;
+    }
+
+    .footer p {
+        margin: 0 0 8px;
+        color: #aaa !important;
+        font-size: 0.85rem;
+    }
+
+    /* --- Thème clair (le script du <head> pose data-theme sur iOS 9) --- */
+    html[data-theme="light"] {
+        background: #f4f1ea !important;
+    }
+
+    html[data-theme="light"] body {
+        background: #f4f1ea !important;
+        color: #1c1917 !important;
+    }
+
+    html[data-theme="light"] a {
+        color: #1c1917 !important;
+    }
+
+    html[data-theme="light"] body > header.site-header {
+        background: #f4f1ea !important;
+        border-bottom-color: #ccc;
+    }
+
+    html[data-theme="light"] pre {
+        background: #ebe7de !important;
+        border-color: #ccc;
+    }
+
+    html[data-theme="light"] th {
+        background: #ebe7de !important;
+    }
+
+    html[data-theme="light"] input,
+    html[data-theme="light"] textarea,
+    html[data-theme="light"] select {
+        background: #ffffff !important;
+        color: #1c1917 !important;
+        border-color: #bbb;
+    }
+
+    html[data-theme="light"] .hero-sub,
+    html[data-theme="light"] .page-desc,
+    html[data-theme="light"] .card-desc,
+    html[data-theme="light"] .stat dt,
+    html[data-theme="light"] .note-date,
+    html[data-theme="light"] .note-time,
+    html[data-theme="light"] .footer p {
+        color: #55514c !important;
+    }
+
+    html[data-theme="light"] .stat,
+    html[data-theme="light"] .mission-card,
+    html[data-theme="light"] .blog-card,
+    html[data-theme="light"] .project-card,
+    html[data-theme="light"] .section,
+    html[data-theme="light"] .hero,
+    html[data-theme="light"] .note-list li {
+        border-color: #d2cec4;
+    }
+
+    @media (max-width: 768px) {
+        html body main {
+            padding: 80px 14px 32px !important;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+        }
+
+        .desktop-nav a {
+            display: block;
+            margin: 0 0 6px;
+        }
+
+        .btn {
+            display: block;
+            margin: 0 0 8px;
+        }
+    }
+}
