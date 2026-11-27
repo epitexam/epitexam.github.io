@@ -4,6 +4,17 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import mermaid from 'astro-mermaid';
+import browserslist from "browserslist";
+import { browserslistToTargets } from "lightningcss";
+
+// Cible « vieux navigateurs » : Safari 9 / iOS 9 (iPad iOS 9.x).
+// Lightning CSS s'en sert pour abaisser la syntaxe moderne (oklch -> hex,
+// :is() -> :-webkit-any(), nesting, clamp(), préfixes -webkit-, ...).
+// NOTE : @layer, CSS Grid et var() ne peuvent pas être transpilés ; le site
+// reste rendu lisible sur iOS 9 grâce à public/legacy.css (feuille de secours).
+const legacyTargets = browserslistToTargets(
+  browserslist(["ios_saf 9.3", "safari 9.1"]),
+);
 
 export default defineConfig({
   site: "https://epitexam.github.io",
@@ -22,7 +33,9 @@ export default defineConfig({
       provider: fontProviders.bunny(),
       weights: ["400", "500"],
       styles: ["normal"],
-      subsets: ["latin"]
+      subsets: ["latin"],
+      // WOFF en secours : iOS 9 ne sait pas lire le WOFF2.
+      formats: ["woff2", "woff"]
     },
     {
       name: "Geist",
@@ -30,7 +43,8 @@ export default defineConfig({
       provider: fontProviders.bunny(),
       weights: ["500", "600", "700"],
       styles: ["normal"],
-      subsets: ["latin"]
+      subsets: ["latin"],
+      formats: ["woff2", "woff"]
     },
     {
       name: "Geist Mono",
@@ -38,7 +52,8 @@ export default defineConfig({
       provider: fontProviders.bunny(),
       weights: ["400"],
       styles: ["normal"],
-      subsets: ["latin"]
+      subsets: ["latin"],
+      formats: ["woff2", "woff"]
     }
   ],
   integrations: [
@@ -88,8 +103,16 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    css: {
+      transformer: "lightningcss",
+      lightningcss: { targets: legacyTargets },
+    },
     build: {
       cssMinify: "lightningcss",
+      // Vite 8 : cssTarget est prioritaire sur css.lightningcss.targets
+      // lors de la minification — il faut le garder aligné pour ne pas
+      // supprimer les fallbacks générés pour les vieux navigateurs.
+      cssTarget: ["ios9.3", "safari9.1"],
       chunkSizeWarningLimit: 700,
     }
   },
