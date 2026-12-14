@@ -131,8 +131,13 @@ const today = new Date();
 
     .social-icon:hover {
         color: var(--color-accent);
-        transform: translateY(-2px);
         filter: drop-shadow(0 0 8px rgba(var(--accent), 0.2));
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .social-icon:hover {
+            transform: translateY(-2px);
+        }
     }
 
     @media (max-width: 640px) {
@@ -155,9 +160,4 @@ const today = new Date();
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .social-icon:hover {
-            transform: none;
-        }
-    }
 </style>

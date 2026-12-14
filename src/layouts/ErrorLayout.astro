@@ -179,7 +179,7 @@ const { headTitle, headDescription, label, code, title, subtitle, detail } =
             box-shadow var(--duration-base) var(--ease-spring);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
         .back-link:hover {
             border-color: rgba(var(--accent), 0.2);
             transform: translateY(-2px);
@@ -194,12 +194,4 @@ const { headTitle, headDescription, label, code, title, subtitle, detail } =
         transition: transform var(--duration-base) var(--ease-spring);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .animate-fade-in,
-        .back-link:hover,
-        .back-link:hover .arrow-icon {
-            animation: none !important;
-            transform: none;
-        }
-    }
 </style>

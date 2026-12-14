@@ -57,9 +57,14 @@ const cardProps = link
   }
 
   .tool-card:hover {
-    transform: translateY(-2px);
     border-color: rgba(var(--accent), 0.2);
     box-shadow: var(--shadow-strong);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tool-card:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .tool-card::before {
@@ -207,9 +212,4 @@ const cardProps = link
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .tool-card:hover {
-      transform: none;
-    }
-  }
 </style>

@@ -263,6 +263,11 @@ const jsonLd = {
     @media (hover: hover) {
         .journey-item:hover::before {
             background: rgba(var(--accent), 0.6);
+        }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .journey-item:hover::before {
             transform: scaleY(1.1) scaleX(1.5);
         }
     }
@@ -367,8 +372,13 @@ const jsonLd = {
 
     @media (hover: hover) {
         .btn-solid:hover {
-            transform: translateY(-1px);
             box-shadow: var(--shadow-strong);
+        }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .btn-solid:hover {
+            transform: translateY(-1px);
         }
     }
 
@@ -396,11 +406,4 @@ const jsonLd = {
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .journey-item::before,
-        .btn-pill {
-            transition: none;
-            transform: none;
-        }
-    }
 </style>

@@ -338,7 +338,7 @@ const jsonLd = {
         box-shadow: 0 0 0 4px rgba(var(--accent), 0.12);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
         a.blog-card:hover {
             transform: translateY(-2px);
             border-color: rgba(var(--accent), 0.2);
@@ -523,13 +523,4 @@ const jsonLd = {
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        a.blog-card:hover,
-        a.blog-card:hover .card-img,
-        a.blog-card:hover .arrow-icon,
-        .animate-fade-in {
-            transform: none;
-            animation: none !important;
-        }
-    }
 </style>

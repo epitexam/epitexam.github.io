@@ -406,7 +406,12 @@ const wsApiUrl = import.meta.env.WS_API_URL ?? "";
 
   .status-connecting {
     background: rgba(var(--accent), 0.7);
-    animation: status-pulse 1.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status-connecting {
+      animation: status-pulse 1.2s ease-in-out infinite;
+    }
   }
 
   .status-connected {
@@ -532,9 +537,4 @@ const wsApiUrl = import.meta.env.WS_API_URL ?? "";
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .status-connecting {
-      animation: none;
-    }
-  }
 </style>

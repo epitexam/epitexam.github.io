@@ -68,6 +68,11 @@ const { prevUrl, nextUrl, currentPage, lastPage } = Astro.props;
     @media (hover: hover) {
         .page-link:not(.disabled):hover {
             border-color: rgba(var(--accent), 0.4);
+        }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .page-link:not(.disabled):hover {
             transform: translateY(-1px);
         }
     }

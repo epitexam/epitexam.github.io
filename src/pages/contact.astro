@@ -556,8 +556,13 @@ const success = Astro.url.searchParams.get("success") === "true";
     }
 
     .submit-btn:hover:not(:disabled) {
-        transform: translateY(-1px);
         box-shadow: var(--shadow-strong);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
     }
 
     .submit-btn:active:not(:disabled) {
@@ -609,20 +614,6 @@ const success = Astro.url.searchParams.get("success") === "true";
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .spinner {
-            animation: none;
-        }
-        .notification {
-            animation: none;
-        }
-        .submit-btn:hover:not(:disabled) {
-            transform: none;
-        }
-        .char-progress-bar {
-            transition: none;
-        }
-    }
 </style>
 
 <script>

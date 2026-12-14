@@ -96,8 +96,10 @@ const HeadingTag = level;
         transition: transform var(--duration-base) var(--ease-spring);
     }
 
-    .section-link:hover .arrow-icon {
-        transform: translateX(4px);
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .section-link:hover .arrow-icon {
+            transform: translateX(4px);
+        }
     }
 
     @media (max-width: 768px) {
@@ -153,9 +155,4 @@ const HeadingTag = level;
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .section-link:hover .arrow-icon {
-            transform: none;
-        }
-    }
 </style>

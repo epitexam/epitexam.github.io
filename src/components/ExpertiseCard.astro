@@ -33,9 +33,14 @@ const { title, description } = Astro.props;
     }
 
     .expertise-card:hover {
-        transform: translateY(-2px);
         border-color: rgba(var(--accent), 0.25);
         box-shadow: var(--shadow-strong);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .expertise-card:hover {
+            transform: translateY(-2px);
+        }
     }
 
     .expertise-card::before {
@@ -86,9 +91,4 @@ const { title, description } = Astro.props;
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .expertise-card:hover {
-            transform: none;
-        }
-    }
 </style>

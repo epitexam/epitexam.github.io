@@ -477,7 +477,7 @@ const jsonLd = {
                     border-color 0.2s ease,
                     color 0.2s ease;
             }
-            @media (hover: hover) {
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
                 .btn-dark:hover {
                     border-color: var(--tint-strong);
                 }
@@ -620,7 +620,7 @@ const jsonLd = {
                 position: relative;
                 z-index: 1;
             }
-            @media (hover: hover) {
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
                 .mission-card:hover {
                     border-color: rgba(var(--accent), 0.22);
                     transform: translateY(-2px);
@@ -815,7 +815,7 @@ const jsonLd = {
                 align-items: center;
                 white-space: nowrap;
             }
-            @media (hover: hover) {
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
                 .note-row:hover .note-title {
                     text-decoration: underline;
                     text-underline-offset: 4px;
@@ -1001,15 +1001,6 @@ const jsonLd = {
                 }
                 .contact-sub {
                     font-size: 0.92rem;
-                }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .mission-card,
-                .btn-dark,
-                .btn-ghost,
-                .btn-light {
-                    transition: none;
-                    transform: none !important;
                 }
             }
 
