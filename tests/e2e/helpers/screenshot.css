@@ -1,0 +1,13 @@
+/* Neutralise tout ce qui varie d'une exécution à l'autre pendant les
+   captures : canvas animé en JS, animations/transitions CSS, caret. */
+#am-canvas {
+    visibility: hidden !important;
+}
+
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+    caret-color: transparent !important;
+}
