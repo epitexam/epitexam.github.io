@@ -63,6 +63,7 @@ const successUrl = new URL("/contact/success/", Astro.url.origin);
                             id="name"
                             name="name"
                             required
+                            maxlength="80"
                             placeholder="Prénom Nom"
                             class="input-field"
                             autocomplete="name"
@@ -300,18 +301,13 @@ const successUrl = new URL("/contact/success/", Astro.url.origin);
         box-shadow: 0 0 0 4px rgba(var(--accent), 0.1);
     }
 
-    .input-field.invalid {
+    .input-field[aria-invalid="true"],
+    .consent-checkbox[aria-invalid="true"] {
         border-color: rgba(var(--color-error-rgb), 0.5);
         box-shadow: 0 0 0 4px rgba(var(--color-error-rgb), 0.1);
     }
 
-    .contact-form .input-field:user-invalid:not(.invalid):not(:focus),
-    .contact-form .consent-checkbox:user-invalid {
-        border-color: var(--color-border);
-        box-shadow: none;
-    }
-
-    .input-field.valid {
+    .input-field:user-valid {
         border-color: rgba(var(--accent), 0.4);
     }
 
