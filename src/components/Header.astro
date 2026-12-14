@@ -207,6 +207,12 @@ const navLinks = [
         if (isOpen() && !menu.contains(target) && !toggle.contains(target))
             close();
     };
+    const handleEscape = (e: KeyboardEvent) => {
+        if (e.key === "Escape" && isOpen()) {
+            close();
+            toggle.focus();
+        }
+    };
 
     const mediaQuery = window.matchMedia("(min-width: 769px)");
     const handleMediaChange = (e: MediaQueryListEvent) => {
@@ -218,6 +224,7 @@ const navLinks = [
     toggle.addEventListener("click", handleToggleClick);
     menuLinks.forEach((l) => l.addEventListener("click", handleLinkClick));
     document.addEventListener("click", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
     if (typeof mediaQuery.addEventListener === "function") {
         mediaQuery.addEventListener("change", handleMediaChange);
     } else {
