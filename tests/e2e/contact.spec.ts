@@ -25,6 +25,18 @@ test("la soumission vide affiche les quatre erreurs et focalise le nom", async (
   await expect(page.getByLabel("Votre nom")).toBeFocused();
 });
 
+test("les champs invalides exposent aria-invalid", async ({ page }) => {
+  const name = page.getByLabel("Votre nom");
+  await page.getByRole("button", { name: "Envoyer" }).click();
+
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#name-error")).toBeVisible();
+
+  await name.fill("Jane Doe");
+  await expect(name).toHaveAttribute("aria-invalid", "false");
+  await expect(page.locator("#name-error")).toBeHidden();
+});
+
 test("un email invalide est signalé", async ({ page }) => {
   await fillValidForm(page);
   await page.getByLabel("Votre email").fill("pas-un-email");
@@ -41,6 +53,10 @@ test("un message trop court est signalé", async ({ page }) => {
   await page.getByRole("button", { name: "Envoyer" }).click();
 
   await expect(page.locator("#message-error")).toContainText("minimum");
+});
+
+test("le honeypot Formspree est présent et masqué", async ({ page }) => {
+  await expect(page.locator('input[name="_gotcha"]')).toBeHidden();
 });
 
 test("le compteur de caractères et la barre de progression suivent la saisie", async ({
