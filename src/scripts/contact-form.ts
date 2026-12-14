@@ -52,10 +52,6 @@ export const initContactForm = (): void => {
     // la désactive pour afficher ses propres messages inline.
     form.noValidate = true;
 
-    const honeypot = form.querySelector(
-        'input[name="website"]',
-    ) as HTMLInputElement | null;
-
     const fields = ["name", "email", "message", "privacy"]
         .map((id) => document.getElementById(id))
         .filter(
@@ -162,11 +158,6 @@ export const initContactForm = (): void => {
     updateCount();
 
     form.addEventListener("submit", (event: SubmitEvent) => {
-        if (honeypot?.value.trim()) {
-            event.preventDefault();
-            return;
-        }
-
         const results = fields.map((field) => ({
             field,
             valid: validate(field),

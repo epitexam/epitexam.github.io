@@ -46,9 +46,10 @@ const successUrl = new URL("/contact/success/", Astro.url.origin);
                         value={`Nouveau message - ${SITE_TITLE}`}
                     />
 
+                    <!-- Honeypot géré côté serveur par Formspree. -->
                     <input
                         type="text"
-                        name="website"
+                        name="_gotcha"
                         autocomplete="off"
                         class="honeypot"
                         hidden

@@ -55,6 +55,10 @@ test("un message trop court est signalé", async ({ page }) => {
   await expect(page.locator("#message-error")).toContainText("minimum");
 });
 
+test("le honeypot Formspree est présent et masqué", async ({ page }) => {
+  await expect(page.locator('input[name="_gotcha"]')).toBeHidden();
+});
+
 test("le compteur de caractères et la barre de progression suivent la saisie", async ({
   page,
 }) => {
