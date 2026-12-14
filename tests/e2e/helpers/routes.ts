@@ -6,5 +6,6 @@ export const publicRoutes = [
   "/blog/",
   "/project/",
   "/contact/",
+  "/contact/success/",
   "/muffin/",
 ] as const;

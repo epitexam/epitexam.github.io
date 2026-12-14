@@ -59,17 +59,26 @@ test("le compteur de caractères et la barre de progression suivent la saisie", 
   expect(progress).toBe("0.05");
 });
 
-test("une soumission valide envoie les données à Formspree", async ({
+test("une soumission valide redirige vers la confirmation", async ({
   page,
 }) => {
   let payload: string | null = null;
 
+  const nextUrl = await page.locator('input[name="_next"]').inputValue();
+  expect(nextUrl).toMatch(/\/contact\/success\/$/);
+
+  // La Location renvoyée par Formspree doit être absolue : une URL relative
+  // serait résolue contre formspree.io. On la ramène sur le serveur local.
+  const localSuccessUrl = new URL(
+    new URL(nextUrl).pathname,
+    page.url(),
+  ).toString();
+
   await page.route("https://formspree.io/**", async (route) => {
     payload = route.request().postData();
     await route.fulfill({
-      status: 200,
-      contentType: "text/html; charset=utf-8",
-      body: "<!doctype html><html><body><h1>Message reçu</h1></body></html>",
+      status: 303,
+      headers: { location: localSuccessUrl },
     });
   });
 
@@ -77,13 +86,11 @@ test("une soumission valide envoie les données à Formspree", async ({
   await page.getByRole("button", { name: "Envoyer" }).click();
 
   await expect(
-    page.getByRole("heading", { name: "Message reçu" }),
+    page.getByRole("heading", { level: 1, name: "Message envoyé." }),
   ).toBeVisible();
+  await expect(page).toHaveURL(/\/contact\/success\/$/);
 
   expect(payload).not.toBeNull();
   expect(payload).toContain("name=Jane+Doe");
   expect(payload).toContain("email=jane%40example.com");
-  await expect(
-    page.getByRole("heading", { name: "Message reçu" }),
-  ).toBeVisible();
 });
