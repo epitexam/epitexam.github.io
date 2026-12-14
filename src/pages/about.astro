@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import {
-    SITE_TITLE,
+    pageTitle,
     EXPERIENCES,
     ABOUT_META_DESCRIPTION,
     GITHUB_URL,
@@ -37,7 +37,7 @@ const jsonLd = {
 <html lang="fr">
     <head>
         <BaseHead
-            title={`À propos - ${SITE_TITLE}`}
+            title={pageTitle("À propos")}
             description={ABOUT_META_DESCRIPTION}
         />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

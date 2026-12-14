@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import TeaserProgress from "../../components/TeaserProgress.astro";
 import BaseHead from "../../components/BaseHead.astro";
-import { SITE_TITLE } from "../../consts";
+import { pageTitle } from "../../consts";
 import Header from "../../components/Header.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 import Footer from "../../components/Footer.astro";
@@ -37,7 +37,7 @@ const BLOG_META_DESCRIPTION =
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `Blog – ${SITE_TITLE}`,
+    name: pageTitle("Blog"),
     description: BLOG_META_DESCRIPTION,
     url: "https://epitexam.github.io/blog",
     author: {
@@ -66,7 +66,7 @@ const jsonLd = {
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Blog - ${SITE_TITLE}`}
+            title={pageTitle("Blog")}
             description={BLOG_META_DESCRIPTION}
         />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

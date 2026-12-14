@@ -1,6 +1,6 @@
 ---
 import ErrorLayout from "../layouts/ErrorLayout.astro";
-import { SITE_TITLE } from "../consts";
+import { pageTitle } from "../consts";
 
 interface Props {
     error: unknown;
@@ -11,7 +11,7 @@ const message = error instanceof Error ? error.message : "Erreur inconnue";
 ---
 
 <ErrorLayout
-    headTitle={`Erreur serveur – ${SITE_TITLE}`}
+    headTitle={pageTitle("Erreur serveur")}
     headDescription="Une erreur est survenue lors du traitement de votre requête."
     label="Erreur 500"
     code="500"

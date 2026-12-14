@@ -2,7 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { SITE_TITLE } from "../consts";
+import { SITE_TITLE, pageTitle } from "../consts";
 
 const success = Astro.url.searchParams.get("success") === "true";
 ---
@@ -11,7 +11,7 @@ const success = Astro.url.searchParams.get("success") === "true";
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Contact - ${SITE_TITLE}`}
+            title={pageTitle("Contact")}
             description="Contactez-moi pour discuter de vos projets, collaborations ou questions."
         />
     </head>
@@ -274,7 +274,6 @@ const success = Astro.url.searchParams.get("success") === "true";
 
 <style>
     .contact-main {
-        --warn-rgb: 251, 146, 60;
         justify-content: center;
         align-items: center;
     }
@@ -474,7 +473,7 @@ const success = Astro.url.searchParams.get("success") === "true";
     }
 
     .char-counter.near-limit {
-        color: rgb(var(--warn-rgb));
+        color: rgb(var(--color-warning-rgb));
     }
     .char-counter.at-limit {
         color: rgb(var(--color-error-rgb));
@@ -501,7 +500,7 @@ const success = Astro.url.searchParams.get("success") === "true";
     }
 
     .char-progress-bar.near-limit {
-        background: rgb(var(--warn-rgb));
+        background: rgb(var(--color-warning-rgb));
     }
     .char-progress-bar.at-limit {
         background: rgb(var(--color-error-rgb));

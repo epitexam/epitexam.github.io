@@ -1,10 +1,10 @@
 ---
 import ErrorLayout from "../layouts/ErrorLayout.astro";
-import { SITE_TITLE } from "../consts";
+import { pageTitle } from "../consts";
 ---
 
 <ErrorLayout
-    headTitle={`Page introuvable – ${SITE_TITLE}`}
+    headTitle={pageTitle("Page introuvable")}
     headDescription="Cette page n'existe pas ou plus."
     label="Erreur 404"
     code="404"

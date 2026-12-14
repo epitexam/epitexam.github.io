@@ -6,7 +6,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Pagination from "../../components/Pagination.astro";
-import { SITE_TITLE, GITHUB_URL } from "../../consts";
+import { GITHUB_URL, pageTitle } from "../../consts";
 
 export const getStaticPaths = (async ({ paginate }) => {
     const projects = (await getCollection("projects"))
@@ -32,7 +32,7 @@ const PROJECT_META_DESCRIPTION = `Réalisations techniques d'Epitexam, projets f
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Projets – ${SITE_TITLE}`,
+    name: pageTitle("Projets"),
     description: PROJECT_META_DESCRIPTION,
     url: "https://epitexam.github.io/project",
     author: {
@@ -57,7 +57,7 @@ const jsonLd = {
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Projets – ${SITE_TITLE}`}
+            title={pageTitle("Projets")}
             description={PROJECT_META_DESCRIPTION}
         />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

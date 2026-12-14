@@ -415,7 +415,7 @@ const wsApiUrl = import.meta.env.WS_API_URL ?? "";
   }
 
   .status-connected {
-    background: rgb(var(--badge-green-rgb));
+    background: rgb(var(--color-success-rgb));
   }
 
   .status-error {
@@ -450,12 +450,14 @@ const wsApiUrl = import.meta.env.WS_API_URL ?? "";
     scrollbar-width: thin;
   }
 
-  .terminal-output::-webkit-scrollbar {
-    width: 6px;
-  }
-  .terminal-output::-webkit-scrollbar-thumb {
-    background: var(--tint-hover);
-    border-radius: 999px;
+  @supports not (scrollbar-width: thin) {
+    .terminal-output::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terminal-output::-webkit-scrollbar-thumb {
+      background: var(--tint-hover);
+      border-radius: 999px;
+    }
   }
 
   .terminal-line {

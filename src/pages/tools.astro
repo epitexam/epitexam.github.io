@@ -7,7 +7,7 @@ import ToolSection from "../components/ToolSection.astro";
 import {
     SECTIONS,
     EXPERTISE,
-    SITE_TITLE,
+    pageTitle,
     TAB_SHORT,
     TOOLS_META_DESCRIPTION,
     GITHUB_URL,
@@ -40,7 +40,7 @@ const jsonLd = {
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Stack & Expertise - ${SITE_TITLE}`}
+            title={pageTitle("Stack & Expertise")}
             description={TOOLS_META_DESCRIPTION}
         />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -268,8 +268,10 @@ const jsonLd = {
         margin-inline: calc(-1 * var(--content-padding-mobile));
         padding-inline: var(--content-padding-mobile);
     }
-    .tabs-nav::-webkit-scrollbar {
-        display: none;
+    @supports not (scrollbar-width: none) {
+        .tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
     }
 
     .tabs-nav .tab-btn {

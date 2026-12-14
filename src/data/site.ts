@@ -15,3 +15,6 @@ export const ABOUT_META_DESCRIPTION =
 
 export const TOOLS_META_DESCRIPTION =
   "Stack technique d'epitexam : TypeScript, React, Node.js, PostgreSQL, Docker. Langages, frameworks et environnements utilisés en production.";
+
+/** Titre d'onglet homogène : « Page – Epitexam ». */
+export const pageTitle = (name: string): string => `${name} – ${SITE_TITLE}`;

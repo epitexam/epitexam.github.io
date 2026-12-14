@@ -3,14 +3,14 @@ import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import TerminalCard from "../components/TerminalCard.astro";
-import { SITE_TITLE } from "../consts";
+import { pageTitle } from "../consts";
 ---
 
 <!doctype html>
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Terminal – ${SITE_TITLE}`}
+            title={pageTitle("Terminal")}
             description="Terminal interactif expérimental : commandes locales et canal WebSocket."
         />
         <meta name="robots" content="noindex, nofollow" />
