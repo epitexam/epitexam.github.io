@@ -1,0 +1,141 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import { pageTitle } from "../../consts";
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <BaseHead
+            title={pageTitle("Message envoyé")}
+            description="Confirmation de l'envoi de votre message."
+        />
+        <meta name="robots" content="noindex" />
+    </head>
+
+    <body>
+        <Header />
+
+        <main id="main-content" class="success-main">
+            <div class="success-card card">
+                <span class="success-icon" aria-hidden="true">
+                    <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                </span>
+
+                <h1>Message envoyé.</h1>
+                <p>
+                    Merci pour votre message. Je vous réponds sous 48h à
+                    l'adresse indiquée.
+                </p>
+
+                <div class="success-actions">
+                    <a href="/" class="btn btn-solid">Retour à l'accueil</a>
+                    <a href="/contact/" class="btn btn-ghost">
+                        Écrire un autre message
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <Footer />
+    </body>
+</html>
+
+<style>
+    .success-main {
+        justify-content: center;
+        align-items: center;
+    }
+
+    .success-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        max-width: 34rem;
+        padding: 3rem 2rem;
+        text-align: center;
+    }
+
+    .success-icon {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: rgba(var(--accent), 0.08);
+        border: 1px solid rgba(var(--accent), 0.2);
+        color: var(--color-accent);
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        letter-spacing: -0.03em;
+    }
+
+    p {
+        margin: 0;
+        max-width: 42ch;
+        color: var(--color-muted);
+        line-height: 1.7;
+    }
+
+    .success-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-title);
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+            border-color var(--duration-fast) ease,
+            background-color var(--duration-fast) ease;
+    }
+
+    .btn-solid {
+        background: var(--color-accent);
+        color: var(--color-bg);
+        border-color: transparent;
+    }
+
+    .btn-ghost {
+        color: var(--color-text);
+    }
+
+    @media (hover: hover) {
+        .btn-ghost:hover {
+            border-color: rgba(var(--accent), 0.4);
+            background: rgba(var(--accent), 0.05);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .success-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>

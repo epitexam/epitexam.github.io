@@ -94,7 +94,8 @@ export default defineConfig({
     sitemap({
       changefreq: "weekly",
       priority: 0.7,
-      filter: (page) => !page.includes("/muffin"),
+      filter: (page) =>
+        !page.includes("/muffin") && !page.includes("/contact/success"),
     }),
   ],
 

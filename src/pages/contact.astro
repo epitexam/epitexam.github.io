@@ -4,7 +4,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { SITE_TITLE, pageTitle } from "../consts";
 
-const success = Astro.url.searchParams.get("success") === "true";
+const successUrl = new URL("/contact/success/", Astro.url.origin);
 ---
 
 <!doctype html>
@@ -29,242 +29,189 @@ const success = Astro.url.searchParams.get("success") === "true";
                     </p>
                 </header>
 
-                {
-                    success && (
-                        <div
-                            class="notification success-notification"
-                            role="status"
-                        >
-                            <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.5"
-                                aria-hidden="true"
-                            >
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                            Message envoyé, je vous réponds dès que possible.
-                        </div>
-                    )
-                }
+                <form
+            id="contactForm"
+            action={`https://formspree.io/f/${import.meta.env.PUBLIC_FORMSPREE_ID ?? "xovgkrbn"}`}
+            method="POST"
+            class="contact-form card"
+        >
+                    <input
+                        type="hidden"
+                        name="_next"
+                        value={successUrl.toString()}
+                    />
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value={`Nouveau message - ${SITE_TITLE}`}
+                    />
 
-                {
-                    success ? (
-                        <div class="success-body">
-                            <p class="success-detail">
-                                Merci pour votre message. Vous recevrez une
-                                réponse à l'adresse indiquée.
+                    <input
+                        type="text"
+                        name="website"
+                        autocomplete="off"
+                        class="honeypot"
+                        hidden
+                    />
+
+                    <div class="field-group">
+                        <label for="name" class="field-label">
+                            Votre nom
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            placeholder="Prénom Nom"
+                            class="input-field"
+                            autocomplete="name"
+                            aria-describedby="name-error"
+                        />
+                        <p
+                            class="field-error" hidden
+                            id="name-error"
+                            role="alert"
+                        />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="email" class="field-label">
+                            Votre email
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="nom@domaine.com"
+                            class="input-field"
+                            autocomplete="email"
+                            aria-describedby="email-hint email-error"
+                        />
+                        <div class="field-meta">
+                            <p class="field-hint" id="email-hint">
+                                Ne sera jamais partagé.
                             </p>
-                            <a id="backLink" href="/" class="back-link">
-                                <svg
-                                    width="14"
-                                    height="14"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <line x1="19" y1="12" x2="5" y2="12" />
-                                    <polyline points="12 19 5 12 12 5" />
-                                </svg>
-                                <span id="backLinkLabel">
-                                    Retour à l'accueil
-                                </span>
-                            </a>
+                            <p
+                                class="field-error" hidden
+                                id="email-error"
+                                role="alert"
+                            />
                         </div>
-                    ) : (
-                        <form
-                            id="contactForm"
-                            action={`https://formspree.io/f/${import.meta.env.PUBLIC_FORMSPREE_ID ?? "xovgkrbn"}`}
-                            method="POST"
-                            class="contact-form card"
-                            novalidate
-                        >
-                            <input
-                                type="hidden"
-                                name="_next"
-                                value={`${Astro.url.origin}${Astro.url.pathname}?success=true`}
-                            />
-                            <input
-                                type="hidden"
-                                name="_subject"
-                                value={`Nouveau message - ${SITE_TITLE}`}
-                            />
+                    </div>
 
-                            <input
-                                type="text"
-                                name="website"
-                                autocomplete="off"
-                                class="honeypot"
-                                hidden
-                            />
-
-                            <div class="field-group">
-                                <label for="name" class="field-label">
-                                    Votre nom
-                                </label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    placeholder="Prénom Nom"
-                                    class="input-field"
-                                    autocomplete="name"
-                                    aria-describedby="name-error"
-                                />
+                    <div class="field-group">
+                        <label for="message" class="field-label">
+                            Votre message
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            required
+                            rows="6"
+                            placeholder="Décrivez votre projet, votre question…"
+                            class="input-field textarea-field"
+                            minlength="20"
+                            maxlength="2000"
+                            aria-describedby="message-hint message-error"
+                        />
+                        <div class="textarea-meta">
+                            <div class="field-meta-left">
+                                <span
+                                    class="field-hint"
+                                    id="message-hint"
+                                >
+                                    Markdown supporté.
+                                </span>
                                 <p
                                     class="field-error" hidden
-                                    id="name-error"
+                                    id="message-error"
                                     role="alert"
                                 />
                             </div>
+                            <span class="char-counter">
+                                <span id="charCount">0</span>
+                                <span class="char-max">/2000</span>
+                            </span>
+                        </div>
 
-                            <div class="field-group">
-                                <label for="email" class="field-label">
-                                    Votre email
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    required
-                                    placeholder="nom@domaine.com"
-                                    class="input-field"
-                                    autocomplete="email"
-                                    aria-describedby="email-hint email-error"
-                                />
-                                <div class="field-meta">
-                                    <p class="field-hint" id="email-hint">
-                                        Ne sera jamais partagé.
-                                    </p>
-                                    <p
-                                        class="field-error" hidden
-                                        id="email-error"
-                                        role="alert"
-                                    />
-                                </div>
-                            </div>
+                        <div
+                            class="char-progress-track"
+                            role="progressbar"
+                            aria-label="Progression du message"
+                            aria-valuemin={0}
+                            aria-valuemax={2000}
+                            aria-valuenow={0}
+                            id="charProgressTrack"
+                        >
+                            <div
+                                class="char-progress-bar"
+                                id="charProgress"
+                            />
+                        </div>
+                    </div>
 
-                            <div class="field-group">
-                                <label for="message" class="field-label">
-                                    Votre message
-                                </label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    required
-                                    rows="6"
-                                    placeholder="Décrivez votre projet, votre question…"
-                                    class="input-field textarea-field"
-                                    minlength="20"
-                                    maxlength="2000"
-                                    aria-describedby="message-hint message-error"
-                                />
-                                <div class="textarea-meta">
-                                    <div class="field-meta-left">
-                                        <span
-                                            class="field-hint"
-                                            id="message-hint"
-                                        >
-                                            Markdown supporté.
-                                        </span>
-                                        <p
-                                            class="field-error" hidden
-                                            id="message-error"
-                                            role="alert"
-                                        />
-                                    </div>
-                                    <span class="char-counter">
-                                        <span id="charCount">0</span>
-                                        <span class="char-max">/2000</span>
-                                    </span>
-                                </div>
+                    <div class="consent-row">
+                        <input
+                            type="checkbox"
+                            id="privacy"
+                            name="privacy"
+                            required
+                            class="consent-checkbox"
+                            aria-describedby="privacy-error"
+                        />
+                        <div class="consent-right">
+                            <label for="privacy" class="consent-label">
+                                J'accepte que mes données soient
+                                utilisées uniquement pour répondre à mon
+                                message.
+                            </label>
+                            <p
+                                class="field-error" hidden
+                                id="privacy-error"
+                                role="alert"
+                            />
+                        </div>
+                    </div>
 
-                                <div
-                                    class="char-progress-track"
-                                    role="progressbar"
-                                    aria-label="Progression du message"
-                                    aria-valuemin={0}
-                                    aria-valuemax={2000}
-                                    aria-valuenow={0}
-                                    id="charProgressTrack"
-                                >
-                                    <div
-                                        class="char-progress-bar"
-                                        id="charProgress"
-                                    />
-                                </div>
-                            </div>
-
-                            <div class="consent-row">
-                                <input
-                                    type="checkbox"
-                                    id="privacy"
-                                    name="privacy"
-                                    required
-                                    class="consent-checkbox"
-                                    aria-describedby="privacy-error"
-                                />
-                                <div class="consent-right">
-                                    <label for="privacy" class="consent-label">
-                                        J'accepte que mes données soient
-                                        utilisées uniquement pour répondre à mon
-                                        message.
-                                    </label>
-                                    <p
-                                        class="field-error" hidden
-                                        id="privacy-error"
-                                        role="alert"
-                                    />
-                                </div>
-                            </div>
-
-                            <button
-                                id="submitBtn"
-                                type="submit"
-                                class="btn submit-btn"
-                            >
-                                <span id="submitLabel">Envoyer</span>
-                                <svg
-                                    id="submitArrow"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                                <svg
-                                    id="submitSpinner"
-                                    class="spinner"
-                                    hidden
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                                </svg>
-                            </button>
-                        </form>
-                    )
-                }
+                    <button
+                        id="submitBtn"
+                        type="submit"
+                        class="btn submit-btn"
+                    >
+                        <span id="submitLabel">Envoyer</span>
+                        <svg
+                            id="submitArrow"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                        <svg
+                            id="submitSpinner"
+                            class="spinner"
+                            hidden
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                        </svg>
+                    </button>
+                </form>
             </div>
         </main>
 
@@ -307,62 +254,6 @@ const success = Astro.url.searchParams.get("success") === "true";
         margin: 0;
     }
 
-    .notification {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1rem 1.25rem;
-        border-radius: var(--radius-md);
-        font-size: 0.95rem;
-        font-weight: 500;
-        animation: slideDown var(--duration-base) var(--ease-spring) both;
-    }
-
-    .success-notification {
-        background: rgba(var(--accent), 0.08);
-        border: 1px solid rgba(var(--accent), 0.2);
-        color: var(--color-accent);
-    }
-
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .success-body {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-
-    .success-detail {
-        font-size: 1rem;
-        color: var(--color-muted);
-        line-height: 1.7;
-        margin: 0;
-    }
-
-    .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        font-size: 0.95rem;
-        font-weight: 500;
-        color: var(--color-accent);
-        text-decoration: none;
-        transition: gap var(--duration-fast) ease;
-    }
-
-    .back-link:hover {
-        gap: 0.65rem;
-    }
-
     .contact-form {
         display: flex;
         flex-direction: column;
@@ -385,7 +276,6 @@ const success = Astro.url.searchParams.get("success") === "true";
     }
 
     .input-field {
-        box-sizing: border-box;
         width: 100%;
         background: var(--color-bg);
         border: 1px solid var(--color-border);
@@ -404,7 +294,7 @@ const success = Astro.url.searchParams.get("success") === "true";
         color: var(--color-muted);
     }
 
-    .input-field:focus {
+    .input-field:focus-visible {
         outline: none;
         border-color: rgba(var(--accent), 0.5);
         box-shadow: 0 0 0 4px rgba(var(--accent), 0.1);
@@ -617,31 +507,6 @@ const success = Astro.url.searchParams.get("success") === "true";
 
 <script>
     (() => {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has("success")) {
-            history.replaceState(null, "", window.location.pathname);
-
-            const backLink = document.getElementById(
-                "backLink",
-            ) as HTMLAnchorElement | null;
-            const backLabel = document.getElementById(
-                "backLinkLabel",
-            ) as HTMLElement | null;
-
-            if (backLink && backLabel) {
-                const referrer = document.referrer;
-                const isSameOrigin =
-                    referrer && referrer.startsWith(window.location.origin);
-                const isNotContact =
-                    referrer && !new URL(referrer).pathname.includes("contact");
-
-                if (isSameOrigin && isNotContact) {
-                    backLink.href = referrer;
-                    backLabel.textContent = "Retour à la page précédente";
-                }
-            }
-        }
-
         const form = document.getElementById(
             "contactForm",
         ) as HTMLFormElement | null;
@@ -650,6 +515,10 @@ const success = Astro.url.searchParams.get("success") === "true";
         ) as HTMLTextAreaElement | null;
 
         if (!form || !textarea) return;
+
+        // La validation native reste active sans JavaScript ; le script
+        // la désactive pour afficher ses propres messages inline.
+        form.noValidate = true;
 
         const nameInput = form.querySelector(
             'input[name="name"]',
