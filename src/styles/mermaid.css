@@ -60,8 +60,8 @@
     .cluster rect,
     rect.cluster,
     .subgraph-border {
-        fill: var(--tint-05) !important;
-        stroke: var(--tint-14) !important;
+        fill: var(--tint-subtle) !important;
+        stroke: var(--tint-line) !important;
         stroke-width: 1px !important;
         rx: 12px !important;
         ry: 12px !important;
@@ -97,7 +97,7 @@
     path.link,
     path.connection,
     .transition {
-        stroke: var(--tint-30) !important;
+        stroke: var(--tint-strong) !important;
         stroke-width: 1.5px !important;
         opacity: 1 !important;
     }
@@ -108,8 +108,8 @@
     .arrowheadPath,
     #arrowhead,
     [class*="arrowhead"] {
-        fill: var(--tint-30) !important;
-        stroke: var(--tint-30) !important;
+        fill: var(--tint-strong) !important;
+        stroke: var(--tint-strong) !important;
         stroke-width: 1px !important;
     }
 

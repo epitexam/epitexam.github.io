@@ -31,12 +31,12 @@
     --color-border-glare: rgba(255, 255, 255, 0.16);
     --color-muted: rgba(var(--text), 0.85);
 
-    --tint-05: rgba(255, 255, 255, 0.03);
-    --tint-10: rgba(255, 255, 255, 0.06);
-    --tint-14: rgba(255, 255, 255, 0.08);
-    --tint-20: rgba(255, 255, 255, 0.12);
-    --tint-30: rgba(255, 255, 255, 0.20);
-    --tint-40: rgba(255, 255, 255, 0.28);
+    --tint-subtle: rgba(255, 255, 255, 0.03);
+    --tint-soft: rgba(255, 255, 255, 0.06);
+    --tint-line: rgba(255, 255, 255, 0.08);
+    --tint-hover: rgba(255, 255, 255, 0.12);
+    --tint-strong: rgba(255, 255, 255, 0.20);
+    --tint-stronger: rgba(255, 255, 255, 0.28);
 
     --accent-subtle: rgba(var(--accent), 0.06);
     --accent-muted: rgba(var(--accent), 0.15);
@@ -88,12 +88,12 @@
         --color-border: rgba(28, 25, 23, 0.12);
         --color-border-glare: rgba(28, 25, 23, 0.22);
         --color-muted: rgba(var(--text), 0.72);
-        --tint-05: rgba(28, 25, 23, 0.04);
-        --tint-10: rgba(28, 25, 23, 0.06);
-        --tint-14: rgba(28, 25, 23, 0.09);
-        --tint-20: rgba(28, 25, 23, 0.14);
-        --tint-30: rgba(28, 25, 23, 0.22);
-        --tint-40: rgba(28, 25, 23, 0.32);
+        --tint-subtle: rgba(28, 25, 23, 0.04);
+        --tint-soft: rgba(28, 25, 23, 0.06);
+        --tint-line: rgba(28, 25, 23, 0.09);
+        --tint-hover: rgba(28, 25, 23, 0.14);
+        --tint-strong: rgba(28, 25, 23, 0.22);
+        --tint-stronger: rgba(28, 25, 23, 0.32);
         --accent-subtle: rgba(var(--accent), 0.05);
         --accent-muted: rgba(var(--accent), 0.12);
         --shadow-soft: 0 1px 2px rgba(28, 25, 23, 0.05), 0 8px 24px rgba(28, 25, 23, 0.08);
@@ -117,12 +117,12 @@
         --color-border: rgba(28, 25, 23, 0.12);
         --color-border-glare: rgba(28, 25, 23, 0.22);
         --color-muted: rgba(var(--text), 0.72);
-        --tint-05: rgba(28, 25, 23, 0.04);
-        --tint-10: rgba(28, 25, 23, 0.06);
-        --tint-14: rgba(28, 25, 23, 0.09);
-        --tint-20: rgba(28, 25, 23, 0.14);
-        --tint-30: rgba(28, 25, 23, 0.22);
-        --tint-40: rgba(28, 25, 23, 0.32);
+        --tint-subtle: rgba(28, 25, 23, 0.04);
+        --tint-soft: rgba(28, 25, 23, 0.06);
+        --tint-line: rgba(28, 25, 23, 0.09);
+        --tint-hover: rgba(28, 25, 23, 0.14);
+        --tint-strong: rgba(28, 25, 23, 0.22);
+        --tint-stronger: rgba(28, 25, 23, 0.32);
         --accent-subtle: rgba(var(--accent), 0.05);
         --accent-muted: rgba(var(--accent), 0.12);
         --shadow-soft: 0 1px 2px rgba(28, 25, 23, 0.05), 0 8px 24px rgba(28, 25, 23, 0.08);
@@ -148,7 +148,7 @@
         scroll-padding-top: var(--header-height);
         scrollbar-gutter: stable;
         text-size-adjust: 100%;
-        scrollbar-color: var(--tint-30) transparent;
+        scrollbar-color: var(--tint-strong) transparent;
         scrollbar-width: thin;
     }
 
@@ -201,7 +201,7 @@
     hr {
         border: none;
         height: 1px;
-        background: linear-gradient(to right, transparent, var(--tint-20) 20%, var(--tint-20) 80%, transparent);
+        background: linear-gradient(to right, transparent, var(--tint-hover) 20%, var(--tint-hover) 80%, transparent);
         margin-block: 3rem;
     }
 
@@ -215,14 +215,14 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--tint-20);
+        background: var(--tint-hover);
         border: 2px solid var(--color-bg);
         border-radius: 999px;
     }
 
     @media (hover: hover) {
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--tint-30);
+            background: var(--tint-strong);
         }
     }
 
@@ -524,10 +524,10 @@
     code {
         padding: 0.2em 0.4em;
         font-size: 0.875em;
-        background: var(--tint-10);
+        background: var(--tint-soft);
         color: var(--color-text);
         border-radius: var(--radius-sm);
-        border: 1px solid var(--tint-14);
+        border: 1px solid var(--tint-line);
         transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
     }
 
@@ -658,7 +658,7 @@
 
     .to-top:hover {
         color: var(--color-text);
-        border-color: var(--tint-20);
+        border-color: var(--tint-hover);
     }
 }
 
