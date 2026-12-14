@@ -1,20 +1,22 @@
 import { test, expect } from "@playwright/test";
 
-test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+// clipboard-write est accordé par défaut au navigateur actif ; WebKit
+// refuse explicitement cette permission dans le contexte de test.
+test.use({ permissions: ["clipboard-read"] });
 
-test("progression de lecture, retour en haut et copie de code", async ({
-  page,
-}) => {
+const openFirstArticle = async (page: import("@playwright/test").Page) => {
   await page.goto("/blog/");
-
   const card = page
     .locator("a.blog-card")
     .filter({ hasNotText: "En préparation" })
     .first();
   const title = await card.locator(".card-title").innerText();
   await card.click();
-
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+};
+
+test("progression de lecture et retour en haut", async ({ page }) => {
+  await openFirstArticle(page);
 
   const progress = page.locator("[data-progress]");
   const toTop = page.locator("[data-to-top]");
@@ -33,7 +35,19 @@ test("progression de lecture, retour en haut et copie de code", async ({
   await expect(toTop).toHaveClass(/is-visible/);
 
   await toTop.click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  // WebKit peut conserver une fraction de pixel après le scroll smooth.
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeLessThan(1);
+});
+
+test("copie d'un bloc de code", async ({ page }, testInfo) => {
+  test.skip(
+    testInfo.project.name === "webkit",
+    "presse-papiers non fiable en WebKit headless",
+  );
+
+  await openFirstArticle(page);
 
   const copy = page.getByRole("button", { name: "Copier le bloc de code" });
   await expect(copy.first()).toBeAttached();

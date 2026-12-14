@@ -76,9 +76,12 @@ test("une soumission valide redirige vers la confirmation", async ({
 
   await page.route("https://formspree.io/**", async (route) => {
     payload = route.request().postData();
+    // WebKit ne permet pas de fulfiller une redirection : on simule via
+    // un meta refresh, équivalent pour la navigation qui suit.
     await route.fulfill({
-      status: 303,
-      headers: { location: localSuccessUrl },
+      status: 200,
+      contentType: "text/html; charset=utf-8",
+      body: `<!doctype html><meta http-equiv="refresh" content="0;url=${localSuccessUrl}">`,
     });
   });
 

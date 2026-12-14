@@ -14,6 +14,11 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
+    // WebKit est activé en CI (dépendances système installées) ou via
+    // PLAYWRIGHT_WEBKIT=1 après `npx playwright install --with-deps webkit`.
+    ...(process.env.CI || process.env.PLAYWRIGHT_WEBKIT
+      ? [{ name: "webkit", use: { ...devices["Desktop Safari"] } }]
+      : []),
   ],
   webServer: {
     // --ignore-lock force le premier plan : dans un contexte d'agent,
