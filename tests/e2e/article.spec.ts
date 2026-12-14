@@ -35,9 +35,10 @@ test("progression de lecture et retour en haut", async ({ page }) => {
   await expect(toTop).toHaveClass(/is-visible/);
 
   await toTop.click();
-  // WebKit peut conserver une fraction de pixel après le scroll smooth.
+  // WebKit peut conserver une fraction de pixel après le scroll smooth,
+  // et le scroll animé est plus lent quand la suite tourne en parallèle.
   await expect
-    .poll(() => page.evaluate(() => window.scrollY))
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 15_000 })
     .toBeLessThan(1);
 });
 
