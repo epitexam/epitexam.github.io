@@ -488,7 +488,7 @@ export const GAMES: Game[] = [
   },
 ];
 
-export const SITE_THEME_COLOR = "rgb(9, 9, 9)";
+export const SITE_THEME_COLOR = "#0d0d0f";
 
 export const EXPERIENCES = [
   {

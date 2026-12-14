@@ -10,7 +10,7 @@ import { SITE_TITLE } from "../consts";
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Terminal  ${SITE_TITLE}`}
+            title={`Terminal – ${SITE_TITLE}`}
             description="Terminal interactif expérimental : commandes locales et canal WebSocket."
         />
         <meta name="robots" content="noindex, nofollow" />
@@ -18,7 +18,7 @@ import { SITE_TITLE } from "../consts";
     <body>
         <Header />
 
-        <main>
+        <main id="main-content">
             <h1 class="sr-only">Terminal interactif</h1>
             <TerminalCard />
         </main>

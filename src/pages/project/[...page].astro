@@ -27,12 +27,12 @@ const publishedProjects = allProjects.filter((p) => !p.data.draft);
 const featured = publishedProjects.filter((p) => p.data.featured);
 const isEmpty = publishedProjects.length === 0;
 
-const PROJECT_META_DESCRIPTION = `Réalisations techniques d'Epitexam  projets fullstack, applications web et expérimentations en TypeScript, React, Node.js et Go.`;
+const PROJECT_META_DESCRIPTION = `Réalisations techniques d'Epitexam, projets fullstack, applications web et expérimentations en TypeScript, React, Node.js et Go.`;
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Projets  ${SITE_TITLE}`,
+    name: `Projets – ${SITE_TITLE}`,
     description: PROJECT_META_DESCRIPTION,
     url: "https://epitexam.github.io/project",
     author: {
@@ -41,8 +41,8 @@ const jsonLd = {
         url: "https://epitexam.github.io",
         sameAs: [GITHUB_URL],
     },
-    numberOfItems: allProjects.length,
-    itemListElement: allProjects.map((p, i) => ({
+    numberOfItems: publishedProjects.length,
+    itemListElement: publishedProjects.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: p.data.title,
@@ -57,7 +57,7 @@ const jsonLd = {
 <html lang="fr">
     <head>
         <BaseHead
-            title={`Projets  ${SITE_TITLE}`}
+            title={`Projets – ${SITE_TITLE}`}
             description={PROJECT_META_DESCRIPTION}
         />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -65,7 +65,7 @@ const jsonLd = {
     <body>
         <Header />
 
-        <main class="project-index">
+        <main id="main-content" class="project-index">
                 <header class="page-header animate-fade-in">
                     <div class="header-eyebrow">
                         <span class="label">Portfolio</span>

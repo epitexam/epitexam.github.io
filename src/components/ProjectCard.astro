@@ -32,7 +32,7 @@ const IMG_H = 450;
             sizes="(max-width: 540px) 100vw, (max-width: 1024px) 50vw, 400px"
             height={IMG_H}
             loading={isEager ? "eager" : "lazy"}
-            fetchpriority={isEager ? "high" : "auto"}
+            fetchpriority={index === 0 ? "high" : "auto"}
             decoding="async"
             class="card-image"
         />
@@ -199,20 +199,16 @@ const IMG_H = 450;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        filter: brightness(0.92) contrast(1.05) saturate(0.95);
+        filter: var(--img-filter);
         transition:
             transform var(--duration-slow) var(--ease-spring),
             filter var(--duration-slow) ease;
     }
 
-    :root[data-theme="light"] .card-image {
-        filter: brightness(1) contrast(1) saturate(1);
-    }
-
     @media (hover: hover) {
         .project-card:hover .card-image {
             transform: scale(1.05);
-            filter: brightness(1) contrast(1.1) saturate(1.05);
+            filter: var(--img-filter-hover);
         }
     }
 

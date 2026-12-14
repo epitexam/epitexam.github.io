@@ -2,7 +2,6 @@
 import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import tailwindcss from "@tailwindcss/vite";
 import mermaid from 'astro-mermaid';
 import browserslist from "browserslist";
 import { browserslistToTargets } from "lightningcss";
@@ -112,7 +111,6 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()],
     css: {
       transformer: "lightningcss",
       lightningcss: { targets: legacyTargets },

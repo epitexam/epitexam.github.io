@@ -230,14 +230,9 @@
             border-color: var(--color-text);
         }
 
-        &> :not(summary) {
-            padding-inline: 1.25rem;
-        }
-
-        &> :not(summary):last-child {
-            padding-bottom: 1.25rem;
-        }
-
+        /* Padding laissé à 0 : le contenu MDX gère ses propres marges.
+           Les anciennes règles `& > :not(summary)` (1.25rem) étaient
+           annulées juste après par ces sélecteurs identiques. */
         details> :not(summary) {
             padding-inline: 0;
         }
@@ -433,14 +428,11 @@
             animation-delay: calc(var(--stagger) * 5);
         }
 
-        /* ── Option — reveals pilotés par le scroll (DÉSACTIVÉ) ───────
-           Décommenter le bloc @supports ci-dessous pour que les reveals
-           se déclenchent à l'entrée dans le viewport au lieu de se jouer
-           tous au chargement. Support : Chrome/Edge 115+, Safari 26+,
-           Firefox partiel — le @supports garde le comportement actuel
-           partout ailleurs. Trade-off : le contenu visible dès le
-           chargement (au-dessus du fold) apparaît sans animation. */
-        /*
+        /* ── Reveals pilotés par le scroll ─────────────────────────
+           `animation-timeline` est Baseline 2026 : le @supports garde le
+           comportement « animation au chargement » partout ailleurs.
+           Trade-off : le contenu visible dès le chargement (au-dessus
+           du fold) apparaît sans animation. */
         @supports (animation-timeline: view()) {
             .prose p,
             .prose li,
@@ -451,6 +443,5 @@
                 animation-delay: 0s;
             }
         }
-        */
     }
 }

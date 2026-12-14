@@ -19,7 +19,7 @@ const success = Astro.url.searchParams.get("success") === "true";
     <body>
         <Header />
 
-        <main class="contact-main">
+        <main id="main-content" class="contact-main">
             <div class="contact-wrapper">
                 <header class="contact-header">
                     <h1 class="contact-title">Travaillons ensemble.</h1>
@@ -34,7 +34,6 @@ const success = Astro.url.searchParams.get("success") === "true";
                         <div
                             class="notification success-notification"
                             role="status"
-                            aria-live="polite"
                         >
                             <svg
                                 width="16"
@@ -85,7 +84,6 @@ const success = Astro.url.searchParams.get("success") === "true";
                             action={`https://formspree.io/f/${import.meta.env.PUBLIC_FORMSPREE_ID ?? "xovgkrbn"}`}
                             method="POST"
                             class="contact-form card"
-                            autocomplete="on"
                             novalidate
                         >
                             <input
@@ -102,10 +100,9 @@ const success = Astro.url.searchParams.get("success") === "true";
                             <input
                                 type="text"
                                 name="website"
-                                tabindex="-1"
                                 autocomplete="off"
-                                aria-hidden="true"
                                 class="honeypot"
+                                hidden
                             />
 
                             <div class="field-group">
@@ -123,7 +120,7 @@ const success = Astro.url.searchParams.get("success") === "true";
                                     aria-describedby="name-error"
                                 />
                                 <p
-                                    class="field-error hidden"
+                                    class="field-error" hidden
                                     id="name-error"
                                     role="alert"
                                 />
@@ -148,7 +145,7 @@ const success = Astro.url.searchParams.get("success") === "true";
                                         Ne sera jamais partagé.
                                     </p>
                                     <p
-                                        class="field-error hidden"
+                                        class="field-error" hidden
                                         id="email-error"
                                         role="alert"
                                     />
@@ -179,16 +176,12 @@ const success = Astro.url.searchParams.get("success") === "true";
                                             Markdown supporté.
                                         </span>
                                         <p
-                                            class="field-error hidden"
+                                            class="field-error" hidden
                                             id="message-error"
                                             role="alert"
                                         />
                                     </div>
-                                    <span
-                                        class="char-counter"
-                                        aria-live="polite"
-                                        aria-atomic="true"
-                                    >
+                                    <span class="char-counter">
                                         <span id="charCount">0</span>
                                         <span class="char-max">/2000</span>
                                     </span>
@@ -226,7 +219,7 @@ const success = Astro.url.searchParams.get("success") === "true";
                                         message.
                                     </label>
                                     <p
-                                        class="field-error hidden"
+                                        class="field-error" hidden
                                         id="privacy-error"
                                         role="alert"
                                     />
@@ -256,7 +249,8 @@ const success = Astro.url.searchParams.get("success") === "true";
                                 </svg>
                                 <svg
                                     id="submitSpinner"
-                                    class="spinner hidden"
+                                    class="spinner"
+                                    hidden
                                     width="16"
                                     height="16"
                                     viewBox="0 0 24 24"
@@ -375,10 +369,6 @@ const success = Astro.url.searchParams.get("success") === "true";
         flex-direction: column;
         gap: 1.75rem;
         padding: 2.5rem;
-    }
-
-    .honeypot {
-        display: none;
     }
 
     .field-group {
@@ -500,11 +490,13 @@ const success = Astro.url.searchParams.get("success") === "true";
 
     .char-progress-bar {
         height: 100%;
-        width: 0%;
+        width: 100%;
         background: rgba(var(--accent), 0.5);
         border-radius: 999px;
+        transform: scaleX(var(--progress, 0));
+        transform-origin: left;
         transition:
-            width var(--duration-fast) ease,
+            transform var(--duration-fast) ease,
             background var(--duration-fast) ease;
     }
 
@@ -588,10 +580,6 @@ const success = Astro.url.searchParams.get("success") === "true";
         to {
             transform: rotate(360deg);
         }
-    }
-
-    .hidden {
-        display: none !important;
     }
 
     @media (max-width: 768px) {
@@ -722,7 +710,7 @@ const success = Astro.url.searchParams.get("success") === "true";
         ): void => {
             if (!errorEl) return;
             errorEl.textContent = msg;
-            errorEl.classList.remove("hidden");
+            errorEl.hidden = false;
             inputEl?.classList.add("invalid");
             inputEl?.classList.remove("valid");
         };
@@ -732,7 +720,7 @@ const success = Astro.url.searchParams.get("success") === "true";
             inputEl?: HTMLElement | null,
         ): void => {
             if (!errorEl) return;
-            errorEl.classList.add("hidden");
+            errorEl.hidden = true;
             errorEl.textContent = "";
             inputEl?.classList.remove("invalid");
         };
@@ -846,7 +834,10 @@ const success = Astro.url.searchParams.get("success") === "true";
             }
 
             if (charProgress) {
-                charProgress.style.width = `${Math.min(pct, 100)}%`;
+                charProgress.style.setProperty(
+                    "--progress",
+                    String(Math.min(pct, 100) / 100),
+                );
                 charProgress.classList.toggle(
                     "near-limit",
                     len > 1800 && len < 2000,
@@ -867,8 +858,8 @@ const success = Astro.url.searchParams.get("success") === "true";
                 return;
             submitBtn.disabled = loading;
             submitLabel.textContent = loading ? "Envoi en cours…" : "Envoyer";
-            submitArrow.classList.toggle("hidden", loading);
-            submitSpinner.classList.toggle("hidden", !loading);
+            submitArrow.hidden = loading;
+            submitSpinner.hidden = !loading;
         };
 
         window.addEventListener("pageshow", (e: PageTransitionEvent) => {

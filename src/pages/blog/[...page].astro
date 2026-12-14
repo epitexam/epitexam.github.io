@@ -32,12 +32,12 @@ const isEmpty = allPosts.length === 0;
 
 const EAGER_LIMIT = 3;
 const BLOG_META_DESCRIPTION =
-    "Articles et réflexions sur le développement logiciel par Epitexam  architecture, performance, outillage et retours d'expérience.";
+    "Articles et réflexions sur le développement logiciel par Epitexam : architecture, performance, outillage et retours d'expérience.";
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `Blog  ${SITE_TITLE}`,
+    name: `Blog – ${SITE_TITLE}`,
     description: BLOG_META_DESCRIPTION,
     url: "https://epitexam.github.io/blog",
     author: {
@@ -74,7 +74,7 @@ const jsonLd = {
     <body>
         <Header />
 
-        <main class="blog-index">
+        <main id="main-content" class="blog-index">
                 <header class="page-header animate-fade-in">
                     <div class="header-eyebrow">
                         <span class="label">Écriture</span>
@@ -104,8 +104,6 @@ const jsonLd = {
                                 page.currentPage === 1 && index < EAGER_LIMIT;
                             const isFeatured =
                                 page.currentPage === 1 && index === 0;
-                            const pubDatetime =
-                                post.data.pubDate?.toISOString() ?? "";
 
                             return (
                                 <li
@@ -161,14 +159,11 @@ const jsonLd = {
 
                                         <div class="card-body">
                                             <div class="card-meta">
-                                                <time
-                                                    class="card-date"
-                                                    datetime={pubDatetime}
-                                                >
+                                                <span class="card-date">
                                                     <FormattedDate
                                                         date={post.data.pubDate}
                                                     />
-                                                </time>
+                                                </span>
                                                 {post.data.teaser && (
                                                     <span class="card-status">
                                                         En préparation
@@ -354,7 +349,7 @@ const jsonLd = {
         }
         a.blog-card:hover .card-img {
             transform: scale(1.04);
-            filter: brightness(1) contrast(1.1) saturate(1.05);
+            filter: var(--img-filter-hover);
         }
         a.blog-card:hover .card-title {
             color: var(--color-accent);
@@ -422,14 +417,10 @@ const jsonLd = {
         height: 100%;
         object-fit: cover;
         display: block;
-        filter: brightness(0.9) contrast(1.05) saturate(0.95);
+        filter: var(--img-filter);
         transition:
             transform var(--duration-slow) var(--ease-spring),
             filter var(--duration-slow) ease;
-    }
-
-    :root[data-theme="light"] .card-img {
-        filter: brightness(1) contrast(1) saturate(1);
     }
 
     .card-body {

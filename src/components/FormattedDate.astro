@@ -12,6 +12,9 @@ const { date } = Astro.props;
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
+			// Fuseau fixe : la date affichée ne doit pas dépendre de la
+			// machine de build (SSG) ni glisser d'un jour.
+			timeZone: 'Europe/Paris',
 		})
 	}
 </time>

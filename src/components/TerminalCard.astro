@@ -27,7 +27,12 @@ const wsApiUrl = import.meta.env.WS_API_URL ?? "";
   </div>
 
   <div class="terminal-body">
-    <div class="terminal-output" data-output>
+    <div
+      class="terminal-output"
+      data-output
+      role="log"
+      aria-label="Sortie du terminal"
+    >
       <div class="terminal-line">
         <span class="terminal-muted">Bienvenue sur {machine}. Tapez </span>
         <code class="terminal-code">help</code>

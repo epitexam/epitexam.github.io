@@ -28,9 +28,18 @@ const ogImageType = image.format ? `image/${image.format}` : "image/webp";
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<!-- Feuille de secours Safari 9 / iOS 9 : neutralisée par @supports sur les
-     navigateurs récents, elle garantit un site lisible sur les anciens. -->
-<link rel="stylesheet" href="/legacy.css" />
+<!-- Feuille de secours Safari 9 / iOS 9 : chargée uniquement si le
+     navigateur ne supporte pas CSS Grid. Sur les navigateurs modernes,
+     elle n'est jamais téléchargée (avant : requête bloquante inutile). -->
+<script is:inline>
+    if (!(window.CSS && CSS.supports && CSS.supports("display", "grid"))) {
+        var legacy = document.createElement("link");
+        legacy.rel = "stylesheet";
+        legacy.href = "/legacy.css";
+        document.head.appendChild(legacy);
+    }
+</script>
+<noscript><link rel="stylesheet" href="/legacy.css" /></noscript>
 <script is:inline>
 try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s)}else if(window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light")}else{document.documentElement.setAttribute("data-theme","dark")}}catch(e){document.documentElement.setAttribute("data-theme","dark")}
 </script>
@@ -52,7 +61,6 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="theme-color" content={SITE_THEME_COLOR} />
-<meta name="robots" content="index, follow" />
 <meta name="author" content={SITE_TITLE} />
 <meta name="color-scheme" content="dark light" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />

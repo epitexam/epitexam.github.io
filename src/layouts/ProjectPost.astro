@@ -55,7 +55,7 @@ const imageSrc = heroImage ?? fallBackImage;
         <Header />
         <div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
 
-        <main>
+        <main id="main-content">
             <div class="project-post-layout">
                 <a href="/project" class="back-link">
                     <svg
@@ -397,19 +397,15 @@ const imageSrc = heroImage ?? fallBackImage;
         height: 100%;
         object-fit: cover;
         display: block;
-        filter: brightness(0.9) contrast(1.05) saturate(0.95);
+        filter: var(--img-filter);
         transition:
             filter var(--duration-base) ease,
             transform var(--duration-slow) var(--ease-spring);
     }
 
-    :root[data-theme="light"] .cover-image img {
-        filter: brightness(1) contrast(1) saturate(1);
-    }
-
     @media (hover: hover) {
         .project-cover:hover .cover-image img {
-            filter: brightness(1) contrast(1.1) saturate(1.05);
+            filter: var(--img-filter-hover);
             transform: scale(1.02);
         }
     }

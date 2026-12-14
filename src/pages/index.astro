@@ -68,6 +68,7 @@ const formatShortDate = (d: Date) =>
             day: "2-digit",
             month: "short",
             year: "numeric",
+            timeZone: "Europe/Paris",
         })
         .replace(".", "");
 
@@ -104,10 +105,12 @@ const jsonLd = {
     <body>
         <Header />
 
-        <main class="home">
+        <main id="main-content" class="home">
             <!-- HERO -->
             <section class="hero" aria-labelledby="hero-title">
-                <canvas id="am-canvas" aria-hidden="true"></canvas>
+                <canvas id="am-canvas" aria-hidden="true">
+                    Illustration décorative : planète en pointillés.
+                </canvas>
                 <div class="hero-inner">
                     <h1 id="hero-title">
                         Développeur Fullstack &<br />
@@ -387,7 +390,6 @@ const jsonLd = {
                 isolation: isolate;
                 /* Full-height hero: header + hero = 100vh viewport,
                    next section starts below the fold */
-                min-height: calc(100svh - var(--header-height));
                 min-height: calc(100dvh - var(--header-height));
                 display: flex;
             }
@@ -534,11 +536,11 @@ const jsonLd = {
                 letter-spacing: -0.01em;
                 color: var(--color-text);
             }
-            .stat-desc {
+            .stat .stat-desc {
                 font-size: 0.85rem;
                 line-height: 1.55;
                 color: var(--color-muted);
-                margin-top: 0.3rem !important;
+                margin-top: 0.3rem;
             }
 
             /* ——— SECTIONS ——— */

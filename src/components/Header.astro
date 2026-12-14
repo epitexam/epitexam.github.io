@@ -76,6 +76,7 @@ const navLinks = [
             <button
                 id="menu-toggle"
                 class="menu-toggle"
+                type="button"
                 aria-label="Ouvrir le menu"
                 aria-expanded="false"
                 aria-controls="mobile-menu"
@@ -89,7 +90,6 @@ const navLinks = [
         id="mobile-menu"
         class="mobile-menu"
         aria-label="Navigation mobile"
-        inert
     >
         <div class="mobile-menu-inner">
             {
@@ -102,6 +102,20 @@ const navLinks = [
         </div>
     </nav>
 </header>
+
+<noscript>
+    <style>
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            .mobile-menu {
+                grid-template-rows: 1fr !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+</noscript>
 
 <script>
     (() => {
@@ -118,10 +132,6 @@ const navLinks = [
                 isLight ? "Basculer en thème sombre" : "Basculer en thème clair",
             );
         };
-        const main = document.querySelector("main");
-        if (main && !main.getAttribute("id")) {
-            main.setAttribute("id", "main-content");
-        }
         const currentTheme = () =>
             root.getAttribute("data-theme") === "light" ? "light" : "dark";
         syncThemeButton(currentTheme());
@@ -147,6 +157,9 @@ const navLinks = [
         if (!toggle || !menu || !header) return;
         if (toggle.hasAttribute("data-menu-initialized")) return;
         toggle.setAttribute("data-menu-initialized", "true");
+        // État fermé initial : posé en JS pour que le menu reste utilisable
+        // sans JavaScript (voir le <noscript> ci-dessus).
+        menu.setAttribute("inert", "");
 
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
@@ -231,11 +244,10 @@ const navLinks = [
             border-color var(--duration-base) ease;
     }
 
-    @supports (backdrop-filter: blur(1px)) {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         .site-header {
             background: rgba(var(--bg), 0.65);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
         }
         .site-header.is-scrolled {
             background: rgba(var(--bg), 0.85);
@@ -461,11 +473,10 @@ const navLinks = [
         border-top: 1px solid var(--color-border);
     }
 
-    @supports (backdrop-filter: blur(1px)) {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         .mobile-menu {
             background: rgba(var(--bg), 0.85);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
         }
     }
 
