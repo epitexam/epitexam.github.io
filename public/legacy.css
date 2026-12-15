@@ -264,7 +264,7 @@
         max-width: 800px;
     }
 
-    .hero-sub, .page-desc, .section-desc, .card-desc, .card-description {
+    .hero-sub, .page-desc, .card-desc, .card-description {
         font-size: 1rem;
         color: #c9c9c9 !important;
     }
