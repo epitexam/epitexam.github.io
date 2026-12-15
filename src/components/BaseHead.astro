@@ -25,7 +25,9 @@ const {
 } = Astro.props;
 
 const imageURL = new URL(image.src, site).toString();
-const ogImageType = image.format ? `image/${image.format}` : "image/webp";
+// ImageMetadata utilise "jpg" comme format, mais le MIME attendu est jpeg.
+const ogImageFormat = image.format === "jpg" ? "jpeg" : image.format;
+const ogImageType = ogImageFormat ? `image/${ogImageFormat}` : "image/webp";
 ---
 
 <meta charset="utf-8" />
