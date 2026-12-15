@@ -13,7 +13,9 @@ interface Props {
     ImageDescription?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Astro.site est typé URL | undefined : Astro.url fournit toujours une origine.
+const site = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, site);
 
 const {
     title,
@@ -22,7 +24,7 @@ const {
     ImageDescription = ALT_DESCRIPTION,
 } = Astro.props;
 
-const imageURL = new URL(image.src, Astro.site).toString();
+const imageURL = new URL(image.src, site).toString();
 const ogImageType = image.format ? `image/${image.format}` : "image/webp";
 ---
 
@@ -52,7 +54,7 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
     rel="alternate"
     type="application/rss+xml"
     title={SITE_TITLE}
-    href={new URL("rss.xml", Astro.site)}
+    href={new URL("rss.xml", site)}
 />
 <meta name="generator" content={Astro.generator} />
 
