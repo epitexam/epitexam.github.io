@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import fallBackImage from "../assets/pexels-pixabay-270488.webp";
 import FormattedDate from "./FormattedDate.astro";
+import { slugFromId } from "../utils/content";
 
 interface Props {
     project: CollectionEntry<"projects">;
@@ -49,7 +50,7 @@ const IMG_H = 450;
 
         <HeadingTag class="card-title">
             <a
-                href={`/project/${id.replace(/\.mdx?$/, "")}/`}
+                href={`/project/${slugFromId(id)}/`}
                 class="card-main-link"
             >
                 {data.title}

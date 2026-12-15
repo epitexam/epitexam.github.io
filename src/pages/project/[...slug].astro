@@ -1,11 +1,12 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import ProjectPost from "../../layouts/ProjectPost.astro";
+import { slugFromId } from "../../utils/content";
 
 export async function getStaticPaths() {
     const projects = (await getCollection("projects")).filter(({ data }) => !data.draft);
     return projects.map((project) => ({
-        params: { slug: project.id.replace(/\.mdx?$/, '') },
+        params: { slug: slugFromId(project.id) },
         props: project,
     }));
 }
@@ -20,7 +21,7 @@ const siblings = (await getCollection("projects"))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const position = siblings.findIndex((p) => p.id === project.id);
 const toNavTarget = (p: (typeof siblings)[number] | undefined) =>
-    p ? { title: p.data.title, slug: p.id.replace(/\.mdx?$/, "") } : undefined;
+    p ? { title: p.data.title, slug: slugFromId(p.id) } : undefined;
 ---
 
 <ProjectPost
