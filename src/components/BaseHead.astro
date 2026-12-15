@@ -98,6 +98,8 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
 <meta name="twitter:image" content={imageURL} />
 <meta name="twitter:image:alt" content={imageDescription} />
 
-<Font cssVariable="--font-title" preload={[{ weight: "700", style: "normal" }, { weight: "600", style: "normal" }]} />
-<Font cssVariable="--font-body" />
+<!-- Précharger seulement le critique above-the-fold (doc Astro Fonts) :
+     le h1 du hero (700) et le corps de texte (400). -->
+<Font cssVariable="--font-title" preload={[{ weight: "700", style: "normal" }]} />
+<Font cssVariable="--font-body" preload={[{ weight: "400", style: "normal" }]} />
 <Font cssVariable="--font-code" />
