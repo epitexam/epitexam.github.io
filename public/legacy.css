@@ -27,6 +27,7 @@
         font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
         font-size: 16px !important;
         line-height: 1.6 !important;
+        overflow-wrap: break-word;
     }
 
     /* Les styles scopés d'Astro ont une spécificité supérieure à ceux d'un
@@ -37,7 +38,9 @@
         width: auto !important;
         max-width: 1120px !important;
         margin: 0 auto !important;
-        padding: 96px 18px 48px !important;
+        /* Le header est statique dans ce fallback : pas besoin de compenser
+           sa hauteur comme sur le design moderne (header fixe). */
+        padding: 24px 18px 40px !important;
     }
 
     * {
@@ -51,6 +54,21 @@
 
     a:hover {
         text-decoration: none;
+    }
+
+    /* Safari 9 ne connaît pas :focus-visible : on garde un focus visible
+       systématique au clavier. */
+    a:focus, button:focus, input:focus, textarea:focus, summary:focus {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    html[data-theme="light"] a:focus,
+    html[data-theme="light"] button:focus,
+    html[data-theme="light"] input:focus,
+    html[data-theme="light"] textarea:focus,
+    html[data-theme="light"] summary:focus {
+        outline-color: #1c1917;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -95,6 +113,7 @@
 
     pre {
         overflow: auto;
+        -webkit-overflow-scrolling: touch;
         padding: 12px;
         margin: 0 0 1rem;
         background: #17171a !important;
@@ -118,6 +137,13 @@
         padding-left: 1rem;
         border-left: 3px solid #555;
         color: #c9c9c9 !important;
+    }
+
+    .table-wrapper,
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     table {
@@ -160,6 +186,16 @@
     .skip-link, .sr-only, .honeypot {
         position: absolute !important;
         left: -9999px !important;
+    }
+
+    .skip-link:focus {
+        position: static !important;
+        left: auto !important;
+        display: inline-block;
+        margin: 8px;
+        padding: 8px 12px;
+        background: #000;
+        color: #fff !important;
     }
 
     /* --- En-tête : navigation horizontale simple, pas de JS requis --- */
@@ -259,6 +295,14 @@
 
     .wrap {
         max-width: 100%;
+    }
+
+    .prose,
+    .interests-content,
+    .teaser-content {
+        max-width: 70ch;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .eyebrow {
@@ -430,9 +474,25 @@
         border-color: #d2cec4;
     }
 
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .consent-row,
+    html[data-theme="light"] .meta-grid {
+        background: #fdfbf6 !important;
+        border-color: #d2cec4 !important;
+    }
+
+    html[data-theme="light"] code {
+        background: #ebe7de !important;
+        color: #1c1917 !important;
+    }
+
+    html[data-theme="light"] .footer {
+        border-top-color: #d2cec4;
+    }
+
     @media (max-width: 768px) {
         html body main {
-            padding: 80px 14px 32px !important;
+            padding: 16px 14px 32px !important;
         }
 
         h1 {
@@ -451,6 +511,13 @@
         .btn {
             display: block;
             margin: 0 0 8px;
+        }
+    }
+
+    @media print {
+        html body {
+            background: #fff !important;
+            color: #000 !important;
         }
     }
 }
