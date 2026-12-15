@@ -19,6 +19,8 @@ jobs:
         run: npm ci
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium webkit
+      - name: Type-check
+        run: npm run check
       - name: Run Playwright tests
         run: npm run test:e2e
       - uses: actions/upload-artifact@v5
