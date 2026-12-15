@@ -1,0 +1,14 @@
+---
+// Feuille de secours Safari 9 / iOS 9 : chargée uniquement si le navigateur
+// ne supporte pas CSS Grid. Sur les navigateurs modernes, elle n'est jamais
+// téléchargée (avant : requête bloquante inutile).
+---
+<script is:inline>
+    if (!(window.CSS && CSS.supports && CSS.supports("display", "grid"))) {
+        var legacy = document.createElement("link");
+        legacy.rel = "stylesheet";
+        legacy.href = "/legacy.css";
+        document.head.appendChild(legacy);
+    }
+</script>
+<noscript><link rel="stylesheet" href="/legacy.css" /></noscript>
