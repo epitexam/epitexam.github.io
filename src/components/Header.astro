@@ -132,9 +132,20 @@ const navLinks = [
                 isLight ? "Basculer en thème sombre" : "Basculer en thème clair",
             );
         };
+        // La meta theme-color ne suit pas data-theme : on lit la couleur
+        // réellement calculée pour rester aligné sur les tokens CSS.
+        const syncThemeColor = () => {
+            document
+                .querySelector('meta[name="theme-color"]')
+                ?.setAttribute(
+                    "content",
+                    getComputedStyle(document.body).backgroundColor,
+                );
+        };
         const currentTheme = () =>
             root.getAttribute("data-theme") === "light" ? "light" : "dark";
         syncThemeButton(currentTheme());
+        syncThemeColor();
         themeToggle?.addEventListener("click", () => {
             const next = currentTheme() === "light" ? "dark" : "light";
             root.setAttribute("data-theme", next);
@@ -142,6 +153,7 @@ const navLinks = [
                 localStorage.setItem("theme", next);
             } catch {}
             syncThemeButton(next);
+            syncThemeColor();
             window.dispatchEvent(
                 new CustomEvent("theme-change", { detail: next }),
             );
