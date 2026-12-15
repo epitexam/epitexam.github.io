@@ -11,8 +11,12 @@ test("le toggle change de thème, met à jour ARIA et persiste", async ({
   expect(initial).toMatch(/^(light|dark)$/);
   const next = initial === "light" ? "dark" : "light";
 
+  const themeColor = page.locator('meta[name="theme-color"]');
+  const colorBefore = await themeColor.getAttribute("content");
+
   await toggle.click();
   await expect(html).toHaveAttribute("data-theme", next);
+  await expect(themeColor).not.toHaveAttribute("content", colorBefore ?? "");
   await expect(toggle).toHaveAttribute(
     "aria-pressed",
     String(next === "light"),

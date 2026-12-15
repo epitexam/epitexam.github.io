@@ -5,54 +5,53 @@ import printUrl from "../styles/print.css?url";
 import type { ImageMetadata } from "astro";
 import OgImage from "../assets/og-image.webp";
 import { SITE_TITLE, ALT_DESCRIPTION, SITE_THEME_COLOR } from "../consts";
+import LegacyFallback from "./head/LegacyFallback.astro";
+import SocialMeta from "./head/SocialMeta.astro";
+import ThemeInit from "./head/ThemeInit.astro";
 
 interface Props {
     title: string;
     description: string;
     image?: ImageMetadata;
-    ImageDescription?: string;
+    imageDescription?: string;
+    type?: "website" | "article";
+    publishedTime?: Date;
+    modifiedTime?: Date;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Astro.site est typé URL | undefined : Astro.url fournit toujours une origine.
+const site = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, site);
 
 const {
     title,
     description,
     image = OgImage,
-    ImageDescription = ALT_DESCRIPTION,
+    imageDescription = ALT_DESCRIPTION,
+    type = "website",
+    publishedTime,
+    modifiedTime,
 } = Astro.props;
 
-const imageURL = new URL(image.src, Astro.site).toString();
-const ogImageType = image.format ? `image/${image.format}` : "image/webp";
+const imageURL = new URL(image.src, site).toString();
+// ImageMetadata utilise "jpg" comme format, mais le MIME attendu est jpeg.
+const ogImageFormat = image.format === "jpg" ? "jpeg" : image.format;
+const ogImageType = ogImageFormat ? `image/${ogImageFormat}` : "image/webp";
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<!-- Feuille de secours Safari 9 / iOS 9 : chargée uniquement si le
-     navigateur ne supporte pas CSS Grid. Sur les navigateurs modernes,
-     elle n'est jamais téléchargée (avant : requête bloquante inutile). -->
-<script is:inline>
-    if (!(window.CSS && CSS.supports && CSS.supports("display", "grid"))) {
-        var legacy = document.createElement("link");
-        legacy.rel = "stylesheet";
-        legacy.href = "/legacy.css";
-        document.head.appendChild(legacy);
-    }
-</script>
-<noscript><link rel="stylesheet" href="/legacy.css" /></noscript>
-<script is:inline>
-try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s)}else if(window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light")}else{document.documentElement.setAttribute("data-theme","dark")}}catch(e){document.documentElement.setAttribute("data-theme","dark")}
-</script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<LegacyFallback />
+<ThemeInit />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="stylesheet" href={printUrl} media="print" />
 <link
     rel="alternate"
     type="application/rss+xml"
     title={SITE_TITLE}
-    href={new URL("rss.xml", Astro.site)}
+    href={new URL("rss.xml", site)}
 />
 <meta name="generator" content={Astro.generator} />
 
@@ -65,24 +64,22 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
 <meta name="color-scheme" content="dark light" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<meta property="og:type" content="website" />
-<meta property="og:url" content={canonicalURL.toString()} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={imageURL} />
-<meta property="og:image:width" content={String(image.width)} />
-<meta property="og:image:height" content={String(image.height)} />
-<meta property="og:image:type" content={ogImageType} />
-<meta property="og:image:alt" content={ImageDescription} />
-<meta property="og:locale" content="fr_FR" />
-<meta property="og:site_name" content={SITE_TITLE} />
+<SocialMeta
+    title={title}
+    description={description}
+    canonicalURL={canonicalURL}
+    imageURL={imageURL}
+    imageWidth={image.width}
+    imageHeight={image.height}
+    imageType={ogImageType}
+    imageAlt={imageDescription}
+    type={type}
+    publishedTime={publishedTime}
+    modifiedTime={modifiedTime}
+/>
 
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={imageURL} />
-<meta name="twitter:image:alt" content={ImageDescription} />
-
-<Font cssVariable="--font-title" preload={[{ weight: "700", style: "normal" }, { weight: "600", style: "normal" }]} />
-<Font cssVariable="--font-body" />
+<!-- Précharger seulement le critique above-the-fold (doc Astro Fonts) :
+     le h1 du hero (700) et le corps de texte (400). -->
+<Font cssVariable="--font-title" preload={[{ weight: "700", style: "normal" }]} />
+<Font cssVariable="--font-body" preload={[{ weight: "400", style: "normal" }]} />
 <Font cssVariable="--font-code" />
