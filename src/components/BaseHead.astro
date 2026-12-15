@@ -10,7 +10,7 @@ interface Props {
     title: string;
     description: string;
     image?: ImageMetadata;
-    ImageDescription?: string;
+    imageDescription?: string;
     type?: "website" | "article";
     publishedTime?: Date;
     modifiedTime?: Date;
@@ -24,7 +24,7 @@ const {
     title,
     description,
     image = OgImage,
-    ImageDescription = ALT_DESCRIPTION,
+    imageDescription = ALT_DESCRIPTION,
     type = "website",
     publishedTime,
     modifiedTime,
@@ -88,7 +88,7 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
 <meta property="og:image:width" content={String(image.width)} />
 <meta property="og:image:height" content={String(image.height)} />
 <meta property="og:image:type" content={ogImageType} />
-<meta property="og:image:alt" content={ImageDescription} />
+<meta property="og:image:alt" content={imageDescription} />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content={SITE_TITLE} />
 
@@ -96,7 +96,7 @@ try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){document.doc
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
-<meta name="twitter:image:alt" content={ImageDescription} />
+<meta name="twitter:image:alt" content={imageDescription} />
 
 <Font cssVariable="--font-title" preload={[{ weight: "700", style: "normal" }, { weight: "600", style: "normal" }]} />
 <Font cssVariable="--font-body" />
