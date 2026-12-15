@@ -47,6 +47,12 @@
         box-sizing: border-box;
     }
 
+    /* La grille décorative du fond n'a pas de masque en Safari 9 :
+       elle s'afficherait sur toute la page. */
+    body::before {
+        display: none !important;
+    }
+
     a {
         color: #ffffff !important;
         text-decoration: underline !important;
@@ -206,34 +212,33 @@
         border-bottom: 1px solid #333;
     }
 
+    /* Flexbox est supporté sans préfixe depuis Safari 9 : plus fiable que
+       les floats pour aligner la marque et les icônes. Pas de `gap`. */
     .header-inner {
-        display: block !important;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
         max-width: 1120px;
         margin: 0 auto;
         padding: 12px 18px;
     }
 
-    .header-inner:after {
-        content: "";
-        display: table;
-        clear: both;
-    }
-
     .brand-link {
-        float: left;
         font-weight: 700;
         font-size: 1.05rem;
         text-decoration: none;
     }
 
     .header-right {
-        display: block !important;
-        float: right;
+        display: flex !important;
+        align-items: center;
+        margin-left: auto;
     }
 
     .desktop-nav {
+        flex-basis: 100%;
         display: block !important;
-        clear: both;
         padding-top: 10px;
     }
 
@@ -241,6 +246,11 @@
         display: inline-block;
         margin: 0 12px 6px 0;
         font-size: 0.9rem;
+    }
+
+    .desktop-nav a[aria-current="page"] {
+        font-weight: 700;
+        text-decoration: underline;
     }
 
     .menu-toggle, .mobile-menu, #am-canvas, .reading-progress, .to-top {
@@ -303,6 +313,8 @@
         max-width: 70ch;
         margin-left: auto;
         margin-right: auto;
+        -webkit-hyphens: auto;
+        hyphens: auto;
     }
 
     .eyebrow {
@@ -322,6 +334,26 @@
         margin: 0 0 1.5rem;
         padding: 0;
         list-style: none;
+    }
+
+    /* Sur iPad, deux colonnes valent mieux qu'une longue pile.
+       Flexbox sans gap : largeur 48% + marge 2%. */
+    @media (min-width: 700px) {
+        .tool-grid,
+        .expertise-grid,
+        .projects-grid,
+        .blog-grid {
+            display: flex !important;
+            flex-wrap: wrap;
+        }
+
+        .tool-grid > *,
+        .expertise-grid > *,
+        .projects-grid > *,
+        .blog-grid > * {
+            width: 48% !important;
+            margin-right: 2% !important;
+        }
     }
 
     .stat, .mission-card, .blog-card, .project-card, .game-card,
@@ -349,6 +381,24 @@
         display: block;
         max-width: 100%;
         margin: 0 0 12px;
+    }
+
+    /* Safari 9 ne gère pas correctement object-fit sur les <img> : on
+       garde le ratio naturel au lieu d'étirer, et on masque le hero
+       purement décoratif des articles. */
+    .hero-background {
+        display: none !important;
+    }
+
+    .card-image,
+    .card-img,
+    .game-img,
+    .cover-image img {
+        height: auto !important;
+    }
+
+    .cover-image img {
+        position: static !important;
     }
 
     .tag-list, .game-tags, .tech-list {
@@ -515,8 +565,16 @@
     }
 
     @media print {
-        html body {
-            background: #fff !important;
+        html body,
+        html[data-theme="light"] .card,
+        html[data-theme="light"] .consent-row,
+        html[data-theme="light"] .meta-grid,
+        html[data-theme="light"] pre,
+        html[data-theme="light"] th,
+        html[data-theme="light"] input,
+        html[data-theme="light"] textarea,
+        html[data-theme="light"] select {
+            background: transparent !important;
             color: #000 !important;
         }
     }
