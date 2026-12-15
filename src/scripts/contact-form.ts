@@ -74,7 +74,7 @@ export const initContactForm = (): void => {
     const submitArrow = document.getElementById("submitArrow") as SVGElement | null;
     const submitSpinner = document.getElementById(
         "submitSpinner",
-    ) as SVGElement | null;
+    ) as HTMLElement | null;
 
     let countQueued = false;
 
@@ -147,8 +147,15 @@ export const initContactForm = (): void => {
         }
         submitBtn.disabled = loading;
         submitLabel.textContent = loading ? "Envoi en cours…" : "Envoyer";
-        submitArrow.hidden = loading;
-        submitSpinner.hidden = !loading;
+
+        // SVGElement n'a pas la propriété IDL `hidden` : une affectation
+        // `svg.hidden = true` créerait un simple expando sans effet visuel.
+        const setHidden = (element: Element, hidden: boolean): void => {
+            if (hidden) element.setAttribute("hidden", "");
+            else element.removeAttribute("hidden");
+        };
+        setHidden(submitArrow, loading);
+        setHidden(submitSpinner, !loading);
     };
 
     window.addEventListener("pageshow", (event: PageTransitionEvent) => {
