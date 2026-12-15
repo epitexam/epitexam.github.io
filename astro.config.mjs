@@ -135,7 +135,9 @@ export default defineConfig({
 
   markdown: {
     shikiConfig: {
-      theme: "css-variables",
+      // Deux thèmes plutôt que "css-variables" : ce dernier exige de
+      // définir soi-même la palette --astro-code-*, absente du projet.
+      themes: { light: "github-light", dark: "github-dark" },
       wrap: false,
     },
   },
