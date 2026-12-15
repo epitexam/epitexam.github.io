@@ -6,6 +6,8 @@ import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import TeaserProgress from "../components/TeaserProgress.astro";
 import { SITE_TITLE, SITE_DESCRIPTION, GITHUB_URL } from "../consts";
+import { slugFromId } from "../utils/content";
+import { formatShortDate, readingTime } from "../utils/format";
 
 const posts = (await getCollection("blog"))
     .filter((p) => !p.data.draft)
@@ -61,22 +63,6 @@ const stats = [
         desc: "Code reviews, pipelines et livraison fiable",
     },
 ];
-
-const formatShortDate = (d: Date) =>
-    d
-        .toLocaleDateString("fr-FR", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            timeZone: "Europe/Paris",
-        })
-        .replace(".", "");
-
-const readingTime = (body?: string) => {
-    if (!body) return "6 min";
-    const words = body.trim().split(/\s+/).length;
-    return `${Math.max(3, Math.round(words / 200))} min`;
-};
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -224,7 +210,7 @@ const jsonLd = {
                     <ul class="note-list reveal">
                         {
                             posts.map((post) => {
-                                const slug = post.id.replace(/\.mdx?$/, "");
+                                const slug = slugFromId(post.id);
                                 return (
                                     <li>
                                         <a

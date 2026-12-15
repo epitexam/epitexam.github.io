@@ -7,6 +7,7 @@ import Footer from "../../components/Footer.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Pagination from "../../components/Pagination.astro";
 import { GITHUB_URL, pageTitle } from "../../consts";
+import { slugFromId } from "../../utils/content";
 
 export const getStaticPaths = (async ({ paginate }) => {
     const projects = (await getCollection("projects"))
@@ -47,7 +48,7 @@ const jsonLd = {
         position: i + 1,
         name: p.data.title,
         description: p.data.description,
-        url: `https://epitexam.github.io/project/${p.id}/`,
+        url: `https://epitexam.github.io/project/${slugFromId(p.id)}/`,
         ...(p.data.liveUrl && { sameAs: p.data.liveUrl }),
     })),
 };

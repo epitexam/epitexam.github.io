@@ -9,6 +9,7 @@ import Header from "../../components/Header.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 import Footer from "../../components/Footer.astro";
 import Pagination from "../../components/Pagination.astro";
+import { slugFromId } from "../../utils/content";
 
 export const getStaticPaths = (async ({ paginate }) => {
     const posts = (await getCollection("blog"))
@@ -53,7 +54,7 @@ const jsonLd = {
         ...(post.data.updatedDate && {
             dateModified: post.data.updatedDate.toISOString(),
         }),
-        url: `https://epitexam.github.io/blog/${post.id}/`,
+        url: `https://epitexam.github.io/blog/${slugFromId(post.id)}/`,
         author: {
             "@type": "Person",
             name: "Epitexam",
